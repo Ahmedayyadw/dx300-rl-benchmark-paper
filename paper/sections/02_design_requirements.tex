@@ -20,7 +20,7 @@ The energy metric is the mechanical work of the boom cylinder per move, $E_{\mat
 The energy floor is taken as a reference: the minimum work of a move that goes in one direction only and starts and ends at rest from start to target.
 It equals the change of potential energy plus the friction work when the boom is raised, and minus it when the boom is lowered.
 The gap to the floor, in percent, makes moves of different size comparable.
-We also compute the energy at the pump side, but it depends on estimated pump and valve efficiencies so we use it only to check that the ranking of the controllers does not change.
+We also compute the energy at the pump side, but it depends on estimated pump and valve efficiencies, so we use it only to check that the ranking of the controllers does not change.
 
 The controller must hold the requirements under conditions that it was not tuned on:
 four payload variants (full bucket; half to full, empty to full and full to empty, with a step at 5~s), sensor noise up to 1~deg, 5\,\% torque noise, inertia from 0.38 to 1.5 times nominal and cylinder friction from 0.5 to 2 times nominal.
