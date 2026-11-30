@@ -69,7 +69,7 @@ A second experiment tests this cause directly with a corrected reward: a larger 
 Under the corrected reward the economical PD has the highest return of the three PD points ($-4.699$ against $-4.732$ for the balanced PD), although the margin is thin.
 SAC and TD3 were retrained on it, IQL and CQL used the same dataset relabeled with it, and BC was trained on the economical-PD episodes alone, yet no retrained controller beats the economical PD.
 The online learners reach a higher corrected return than the PD by not finishing the move: SAC and TD3 miss 20~cm on 48.1\,\% and 48.7\,\% of the moves at 136.0 and 134.8~kJ.
-Offline, IQL reaches the energy of the PD (159.1~kJ) but not its accuracy (0.47\,\% misses, 3.1~cm mean error), and BC on economical-PD data is a near copy of the PD (0.09\,\% misses, 157.6~kJ, 4.4~cm).
+Offline, IQL reaches the energy of the PD (159.1~kJ) but not its accuracy (0.47\,\% misses, 3.1~cm mean error), and BC on economical-PD data trades accuracy for energy: it uses less energy than the PD (157.6~kJ) but has twice its mean error (4.4~cm) and 0.09\,\% misses, so it fails the decision rule.
 The corrected reward does not close the gap, so the ranking mismatch is not the main cause of the result in Section~\ref{sec:results}: a reward that ranks the PD points correctly but lets the learner pay for energy with error is exploited instead.
 
 \begin{figure}[t]

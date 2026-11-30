@@ -20,12 +20,14 @@ BC~\cite{pomerleau1991bc}, CQL~\cite{kumar2020cql} and IQL~\cite{kostrikov2022iq
 
 Every learner is a residual on the balanced PD, $u = \mathrm{clip}(u_{\mathrm{PD}} + a, -1, 1)$,
 so that it starts from a working controller and only has to learn a correction~\cite{johannink2019residual}.
+The command $u$ is the cylinder torque command normalized to the torque at the relief pressure (330~bar at $|u| = 1$).
+We use the balanced point as the base because a residual on the economical PD did not help: with SAC and the same setup it reached 184.4~kJ but 5.27\,\% of moves over 20~cm (3 seeds), against 191.5~kJ and 1.01\,\% on the balanced base, and it does not beat the economical PD either.
 The policy observes $[\theta, \omega, e, \int e\,dt]$ and is trained with the reward
 \begin{equation}
 r = -\left(e^2 + 0.01\,\omega^2 + w\,P/P_{\mathrm{ref}}\right),
 \label{eq:reward}
 \end{equation}
-where $P$ is the delivered mechanical power, $P_{\mathrm{ref}} = 271.7$~kW is the corner power of the pump, and $w = 0.03$.
+where $e$ is the angle error to the target in rad, $\omega$ the boom speed in rad/s, $P$ the delivered mechanical power, $P_{\mathrm{ref}} = 271.7$~kW is the corner power of the pump, and $w = 0.03$.
 Training randomizes the tip mass, payload steps, torque limit and inertia.
 
 \subsection{Budgets}

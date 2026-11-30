@@ -7,5 +7,5 @@ Reinforcement learning (RL) is often proposed for controlling hydraulic excavato
 We ask whether learned control is worth it for a single-joint excavator boom, using a simulation model of a 30-t class DX300 boom.
 Six learners (SAC, TD3, PPO online; BC, CQL, IQL offline), each a residual on a PD controller, are compared with a payload-aware PD controller tuned on 20 scenarios.
 All controllers run the same 7200 unseen moves under payload changes, sensor noise and plant mismatch, and are compared per move with a Wilcoxon test.
-No learner beats the economical PD, which reaches 2.1~cm mean tip error at 159.1~kJ per move, 20.0\,\% above the energy floor.
+On this testbed, no learner beats the economical PD, which reaches 2.1~cm mean tip error at 159.1~kJ per move, 20.0\,\% above the energy floor.
 Online learners lose energy through command oscillation; offline learners reproduce the PD data they were trained on. A corrected reward does not close the gap. We turn the findings into a reusable procedure for deciding when learned control is justified.
