@@ -18,15 +18,15 @@
 \label{sec:results}%
 
 All results are simulation results on the single-joint boom model; they rank the controllers on this model and are not predictions for a real machine.
-For the learned controllers we report the mean $\pm$ standard deviation over three seeds; the PID points are deterministic and have no seed spread.
+For the learned controllers we report the mean $\pm$ standard deviation over three seeds; the PD points are deterministic and have no seed spread.
 Table~\ref{tab:benchmark} and Fig.~\ref{fig:energy_error} give the main result.
 
 \begin{table*}[t]
 \centering
-\caption{Lab 13 benchmark on 7200 unseen moves per controller and seed
+\caption{Benchmark on 7200 unseen moves per controller and seed
 (simulation, single-joint boom testbed). Learned controllers: mean $\pm$
 standard deviation over 3 seeds. Miss: share of moves with a tip error over the
-bound. No learned controller beats the economical PID.}
+bound. No learned controller beats the economical PD.}
 \label{tab:benchmark}
 \footnotesize
 % Every row: results/13_benchmark.md, table "13c. All controllers".
@@ -35,17 +35,17 @@ bound. No learned controller beats the economical PID.}
 % SAC 100k environment steps: results/12e_stats.md, "Training cost".
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
-Controller & Training budget & Miss $>$10 cm & Miss $>$20 cm & Mean error & P95 error
-  & $E_{\mathrm{mech}}$ & Gap to floor & Beats the \\
- & & (\%) & (\%) & (cm) & (cm) & (kJ) & (\%) & econ.\ PID \\
+Controller & Training budget & Miss $>10$~cm & Miss $>20$~cm & Mean error & P95 error
+  & $E_{\mathrm{mech}}$ & Gap to floor & Beats \\
+ & & (\%) & (\%) & (cm) & (cm) & (kJ) & (\%) & econ.\ PD \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{Classical}} \\
-Economical PID & none & 0.97 & 0.00 & 2.1 & 6.4 & 159.1 & 20.0 & -- \\ % results/13_benchmark.md, 13c, row "economical PID"
-Balanced PID & none & 0.24 & 0.00 & 1.4 & 4.7 & 167.5 & 26.4 & no \\ % results/13_benchmark.md, 13c, row "balanced PID"
+Economical PD & none & 0.97 & 0.00 & 2.1 & 6.4 & 159.1 & 20.0 & -- \\ % results/13_benchmark.md, 13c, row "economical PID"
+Balanced PD & none & 0.24 & 0.00 & 1.4 & 4.7 & 167.5 & 26.4 & no \\ % results/13_benchmark.md, 13c, row "balanced PID"
 \midrule
 \multicolumn{9}{@{}l}{\emph{Online, on-policy}} \\
-PPO & 100,352 steps & $54.36 \pm 17.20$ & $24.34 \pm 17.02$ & $14.5 \pm 5.5$ & $35.5 \pm 8.6$ & $318.6 \pm 14.8$ & $140.4 \pm 11.2$ & no \\ % results/13_benchmark.md, 13c, row "PPO 100k"
-PPO$^{\mathrm{a}}$ & 1,001,472 steps & $29.56 \pm 22.97$ & $7.42 \pm 9.42$ & $7.8 \pm 4.0$ & $18.7 \pm 8.5$ & $216.2 \pm 4.7$ & $63.1 \pm 3.6$ & no \\ % results/13_benchmark.md, 13c, row "PPO 1M (not equal budget)"
+PPO & 100k steps & $54.36 \pm 17.20$ & $24.34 \pm 17.02$ & $14.5 \pm 5.5$ & $35.5 \pm 8.6$ & $318.6 \pm 14.8$ & $140.4 \pm 11.2$ & no \\ % results/13_benchmark.md, 13c, row "PPO 100k"
+PPO$^{\mathrm{a}}$ & 1M steps & $29.56 \pm 22.97$ & $7.42 \pm 9.42$ & $7.8 \pm 4.0$ & $18.7 \pm 8.5$ & $216.2 \pm 4.7$ & $63.1 \pm 3.6$ & no \\ % results/13_benchmark.md, 13c, row "PPO 1M (not equal budget)"
 \midrule
 \multicolumn{9}{@{}l}{\emph{Online, off-policy}} \\
 SAC & 100k steps & $18.68 \pm 6.33$ & $1.01 \pm 0.30$ & $5.7 \pm 1.0$ & $15.8 \pm 1.8$ & $191.5 \pm 7.7$ & $44.5 \pm 5.8$ & no \\ % results/13_benchmark.md, 13c, row "SAC 100k (Lab 12)"
@@ -56,15 +56,15 @@ BC & 1M transitions & $0.69 \pm 0.64$ & $0.00 \pm 0.00$ & $2.2 \pm 0.2$ & $6.0 \
 CQL & 1M transitions & $27.41 \pm 2.30$ & $10.94 \pm 5.54$ & $8.0 \pm 0.6$ & $25.2 \pm 5.7$ & $190.8 \pm 23.1$ & $43.9 \pm 17.4$ & no \\ % results/13_benchmark.md, 13c, row "CQL, 1M transitions"
 IQL & 1M transitions & $1.00 \pm 0.40$ & $0.02 \pm 0.04$ & $2.4 \pm 0.5$ & $6.8 \pm 0.8$ & $164.1 \pm 0.4$ & $23.8 \pm 0.3$ & no \\ % results/13_benchmark.md, 13c, row "IQL, 1M transitions"
 \bottomrule
-\multicolumn{9}{@{}l}{$^{\mathrm{a}}$Not at equal budget: about ten times the environment steps of the other online learners. Shown for reference.} \\ % results/13_benchmark.md, note under table 13c: 100,352 and 1,001,472 steps
+\multicolumn{9}{@{}l}{$^{\mathrm{a}}$Not at equal budget: about ten times the steps of the other online learners; shown for reference. PPO steps: 100,352 and 1,001,472.} \\ % results/13_benchmark.md, note under table 13c: 100,352 and 1,001,472 steps
 \multicolumn{9}{@{}l}{$^{\mathrm{b}}$Budget is the size of the fixed dataset in environment transitions. Each offline model takes 100,000 gradient steps on it.} \\ % results/13_benchmark.md, section "Setup"
 \end{tabular}
 \end{table*}
 
-\subsection{No learned controller beats the economical PID}
+\subsection{No learned controller beats the economical PD}
 
-No learned controller beats the economical PID.
-The economical PID has no move over 20~cm, a mean tip error of 2.1~cm and 159.1~kJ per move, 20.0\,\% above the floor.
+No learned controller beats the economical PD.
+The economical PD has no move over 20~cm, a mean tip error of 2.1~cm and 159.1~kJ per move, 20.0\,\% above the floor.
 Every learned controller uses more energy, with $p < 10^{-200}$ in each paired test.
 
 \emph{Online learners.} SAC is the best online learner, with $5.7 \pm 1.0$~cm mean error, $1.01 \pm 0.30$\,\% of moves over 20~cm and $191.5 \pm 7.7$~kJ.
@@ -74,21 +74,21 @@ With about ten times the environment steps, PPO reaches $7.8 \pm 4.0$~cm and $21
 
 
 
-\emph{Offline learners.} BC and IQL lie between the two PID points in energy (Fig.~\ref{fig:energy_error}b): $162.6 \pm 1.0$~kJ and $164.1 \pm 0.4$~kJ, against 159.1~kJ for the economical and 167.5~kJ for the balanced PID.
+\emph{Offline learners.} BC and IQL lie between the two PD points in energy (Fig.~\ref{fig:energy_error}b): $162.6 \pm 1.0$~kJ and $164.1 \pm 0.4$~kJ, against 159.1~kJ for the economical and 167.5~kJ for the balanced PD.
 BC is the closest learned controller, with no move over 20~cm and a mean error of $2.2 \pm 0.2$~cm.
-It is still slightly worse than the economical PID on both metrics: the median paired difference is $+0.12$~cm ($p = 5.0 \times 10^{-11}$) and $+1.13$~kJ ($p = 6.3 \times 10^{-208}$), small but in the wrong direction.
+It is still slightly worse than the economical PD on both metrics: the median paired difference is $+0.12$~cm ($p = 5.0 \times 10^{-11}$) and $+1.13$~kJ ($p = 6.3 \times 10^{-208}$), small but in the wrong direction.
 CQL does not join BC and IQL: its mean error is $8.0 \pm 0.6$~cm, $10.94 \pm 5.54$\,\% of its moves end over 20~cm, and its energy, $190.8 \pm 23.1$~kJ, has the largest seed spread of all controllers.
 
-The balanced PID shows that the trade between accuracy and energy already exists inside the PID family: it lowers the mean error from 2.1~cm to 1.4~cm and pays for it with 167.5~kJ instead of 159.1~kJ.
-No learned controller improves on this trade; in Fig.~\ref{fig:energy_error}b, BC and IQL lie above and to the right of the economical PID, with more error and more energy.
-The pump-side energy $E_{\mathrm{pump}}$, a lower bound with an assumed pump efficiency, puts the nine controllers in the same order as $E_{\mathrm{mech}}$, from 126.5~kJ for the economical PID to $247.9 \pm 12.3$~kJ for PPO at the equal budget, and is not used further.
+The balanced PD shows that the trade between accuracy and energy already exists inside the PD family: it lowers the mean error from 2.1~cm to 1.4~cm and pays for it with 167.5~kJ instead of 159.1~kJ.
+No learned controller improves on this trade; in Fig.~\ref{fig:energy_error}b, BC and IQL lie above and to the right of the economical PD, with more error and more energy.
+The pump energy $E_{\mathrm{pump}}$ (Section~\ref{sec:req}), a lower bound with assumed valve and pump values, is below $E_{\mathrm{mech}}$ because it does not count the work absorbed on lowering moves; it puts the nine controllers in the same order as $E_{\mathrm{mech}}$, from 126.5~kJ for the economical PD to $247.9 \pm 12.3$~kJ for PPO at the equal budget, and is not used further.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig1_energy_vs_error}
 \caption{Mean $E_{\mathrm{mech}}$ per move against mean tip error on 7200
 unseen moves (simulation, single-joint boom testbed). (a) All controllers.
-(b) Zoom on the PID points, BC and IQL. Bars: standard deviation over 3 seeds.
+(b) Zoom on the PD points, BC and IQL. Bars: standard deviation over 3 seeds.
 Offline learners at 1M transitions. PPO 1M is not at equal budget.}
 \label{fig:energy_error}
 \end{figure}
@@ -96,36 +96,36 @@ Offline learners at 1M transitions. PPO 1M is not at equal budget.}
 \subsection{Energy above the floor}
 
 Fig.~\ref{fig:gap_floor} puts the same result on one axis, the energy above the floor.
-The three PID points span 20.0\,\% (economical) to 36.0\,\% (fast).
+The three PD points span 20.0\,\% (economical) to 36.0\,\% (fast).
 BC, with $22.6 \pm 0.7$\,\%, and IQL, with $23.8 \pm 0.3$\,\%, lie inside this span.
-Every online learner and CQL lie above it, TD3 $39.0 \pm 2.7$\,\%, CQL $43.9 \pm 17.4$\,\%, SAC $44.5 \pm 5.8$\,\% and PPO $140.4 \pm 11.2$\,\% at the equal budget, so they spend more energy above the floor than the fast PID, which was chosen for speed and not for energy.
+Every online learner and CQL lie above it, TD3 $39.0 \pm 2.7$\,\%, CQL $43.9 \pm 17.4$\,\%, SAC $44.5 \pm 5.8$\,\% and PPO $140.4 \pm 11.2$\,\% at the equal budget, so they spend more energy above the floor than the fast PD, which was chosen for speed and not for energy.
 
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig2_gap_to_floor}
 \caption{Energy above the energy floor, in percent of the floor. Bars:
-standard deviation over 3 seeds. The PID points have no seeds. Offline
+standard deviation over 3 seeds. The PD points have no seeds. Offline
 learners at 1M transitions.}
 \label{fig:gap_floor}
 \end{figure}
 
 \subsection{More data does not close the energy gap}
 
-Fig.~\ref{fig:dataset_size} shows BC and IQL trained on 100k, 300k and 1M transitions of the PID dataset.
+Fig.~\ref{fig:dataset_size} shows BC and IQL trained on 100k, 300k and 1M transitions of the PD dataset.
 CQL was trained on 1M transitions only.
 
 More data makes BC more accurate: its mean error falls from $3.5 \pm 1.5$~cm to $2.8 \pm 0.9$~cm and $2.2 \pm 0.2$~cm.
 It does not make BC cheaper: $E_{\mathrm{mech}}$ stays at $161.7 \pm 1.0$, $162.7 \pm 0.6$ and $162.6 \pm 1.0$~kJ.
 IQL is flat in accuracy ($2.4 \pm 0.1$, $2.1 \pm 0.1$ and $2.4 \pm 0.5$~cm), and its energy rises with the dataset, from $162.4 \pm 0.4$ to $164.1 \pm 0.4$~kJ.
-IQL on 300k transitions is the only configuration whose error does not differ significantly from the economical PID (median difference $+0.11$~cm, $p = 0.072$), but it still uses more energy (median $+1.23$~kJ, $p = 6.0 \times 10^{-221}$).
-No dataset size brings an offline learner down to the 159.1~kJ of the economical PID.
+IQL on 300k transitions is the only configuration whose error does not differ significantly from the economical PD (median difference $+0.11$~cm, $p = 0.072$), but it still uses more energy (median $+1.23$~kJ, $p = 6.0 \times 10^{-221}$).
+No dataset size brings an offline learner down to the 159.1~kJ of the economical PD.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig3_dataset_size}
 \caption{BC and IQL against the size of the offline dataset. Left: mean tip
 error. Right: mean $E_{\mathrm{mech}}$. Bars: standard deviation over 3 seeds.
-Dotted line: economical PID.}
+Dotted line: economical PD.}
 \label{fig:dataset_size}
 \end{figure}

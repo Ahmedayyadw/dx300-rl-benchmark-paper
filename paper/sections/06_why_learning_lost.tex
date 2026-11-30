@@ -25,31 +25,31 @@ The cause is not the same for the online and the offline learners.
 
 We measure the activity of a controller as the mean absolute rate of its valve command per move, mean $|du/dt|$.
 We also split the energy above the floor into oscillation, overshoot and direct excess; the shares do not add to 100\,\% because of a shortfall term.
-The economical PID has a command activity of 0.50~s$^{-1}$ and the balanced PID of 0.64~s$^{-1}$.
-The online learners move the valve far more, TD3 2.23, SAC 2.81 and PPO 15.96~s$^{-1}$ at the equal budget, which is 4 to 32 times the activity of the economical PID.
-Their energy above the floor is 51.7 to 186.1~kJ per move, against 26.6~kJ for the economical PID, and 55 to 70\,\% of it is oscillation; in Fig.~\ref{fig:oscillation} the order of the controllers by command activity is also their order by oscillation energy.
+The economical PD has a command activity of 0.50~s$^{-1}$ and the balanced PD of 0.64~s$^{-1}$.
+The online learners move the valve far more, TD3 2.23, SAC 2.81 and PPO 15.96~s$^{-1}$ at the equal budget, which is 4 to 32 times the activity of the economical PD.
+Their energy above the floor is 51.7 to 186.1~kJ per move, against 26.6~kJ for the economical PD, and 55 to 70\,\% of it is oscillation; in Fig.~\ref{fig:oscillation} the order of the controllers by command activity is also their order by oscillation energy.
 
-An online learner adds a residual to a PID that is already smooth, and the reward penalizes tracking error, speed and power but has no term on the rate of the command.
+An online learner adds a residual to a PD controller that is already smooth, and the reward penalizes tracking error, speed and power but has no term on the rate of the command.
 The trained residual switches the valve back and forth, and the plant turns each reversal into energy that does no useful work on the boom~\cite{mysore2021caps}.
-The oscillation also explains the accuracy result: without sensor noise the error of the online learners is already 5.5 to 14.2~cm, against 1.4~cm for the economical PID.
-From no noise to 1~deg of noise their error changes by 0.8~cm at most, while that of the economical PID grows by 2.6~cm, so the residual itself moves the boom off the target.
+The oscillation also explains the accuracy result: without sensor noise the error of the online learners is already 5.5 to 14.2~cm, against 1.4~cm for the economical PD.
+From no noise to 1~deg of noise their error changes by 0.8~cm at most, while that of the economical PD grows by 2.6~cm, so the residual itself moves the boom off the target.
 
 More training reduces the oscillation but does not remove it: with about ten times the environment steps, the command activity of PPO falls from 15.96 to 4.75~s$^{-1}$ and its energy above the floor from 186.1 to 83.7~kJ.
-This is still about three times the energy above the floor of the economical PID.
+This is still about three times the energy above the floor of the economical PD.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig4_smoothness_vs_oscillation}
 \caption{Oscillation energy per move against command activity, both axes
 logarithmic. Values pooled over the 3 seeds. Offline learners at 1M
-transitions. The fast PID is not shown: its energy split was not computed.} % results/README.md, section "Limits of the figures", item "Fig. 4 has no fast PID"
+transitions. The fast PD is not shown: its energy split was not computed.} % results/README.md, section "Limits of the figures", item "Fig. 4 has no fast PID"
 \label{fig:oscillation}
 \end{figure}
 
 \subsection{Offline learners return the dataset}
 
-BC and IQL do not oscillate: their command activity is 0.55~s$^{-1}$, the level of the two PID points, and their energy above the floor is 30.0 and 31.6~kJ.
-They lose for a different reason: the dataset holds the balanced and the economical PID in equal parts, and a learner that imitates this mix lands between the two, at 162.6 and 164.1~kJ against 159.1 and 167.5~kJ (Section~\ref{sec:results}).
+BC and IQL do not oscillate: their command activity is 0.55~s$^{-1}$, the level of the two PD points, and their energy above the floor is 30.0 and 31.6~kJ.
+They lose for a different reason: the dataset holds the balanced and the economical PD in equal parts, and a learner that imitates this mix lands between the two, at 162.6 and 164.1~kJ against 159.1 and 167.5~kJ (Section~\ref{sec:results}).
 An imitating learner can match the better behavior in its data, but it has no reason to pass it~\cite{pomerleau1991bc,levine2020offline}.
 IQL can weight the data by value~\cite{kostrikov2022iql}, but the reward does not point it to the economical half (Section~\ref{sec:reward}).
 
@@ -57,29 +57,29 @@ CQL fails in a third way: its command is smooth, 0.76~s$^{-1}$, but its error is
 CQL ran with the library defaults and on one dataset size, so this is a result for that configuration and not for the method~\cite{kumar2020cql}.
 
 
-\subsection{The reward does not ask for the economical PID}
+\subsection{The reward does not ask for the economical PD}
 \label{sec:reward}
 
-The benchmark ranks the economical PID first on energy, 20.0\,\% above the floor against 26.4\,\% for the balanced PID.
-The training reward ranks the two the other way: on 300 episodes without noise the return is $-9.78$ for the balanced and $-10.30$ for the economical PID, and the 1M dataset gives the same order, $-10.22$ against $-10.41$.
-Fig.~\ref{fig:reward_mismatch} shows this pair: with $w = 0.03$ the reward buys the accuracy of the balanced PID with energy, and the benchmark then counts that energy against the learner.
-The mismatch is measured for the two PID points only; the returns of the learners in Fig.~\ref{fig:reward_mismatch} are logged during training and give a rough position only.
+The benchmark ranks the economical PD first on energy, 20.0\,\% above the floor against 26.4\,\% for the balanced PD.
+The training reward ranks the two the other way: on 300 episodes without noise the return is $-9.78$ for the balanced and $-10.30$ for the economical PD, and the 1M dataset gives the same order, $-10.22$ against $-10.41$.
+Fig.~\ref{fig:reward_mismatch} shows this pair: with $w = 0.03$ the reward buys the accuracy of the balanced PD with energy, and the benchmark then counts that energy against the learner.
+The mismatch is measured for the two PD points only; the returns of the learners in Fig.~\ref{fig:reward_mismatch} are logged during training and give a rough position only.
 
-Lab 14 tests this cause directly with a corrected reward: a larger energy weight and a stall term that charges a tip error above 5~cm only while the boom is stopped, so that stopping short is penalized and a slow approach is not.
-Under the corrected reward the economical PID has the highest return of the three PID points ($-4.699$ against $-4.732$ for the balanced PID), although the margin is thin.
-SAC and TD3 were retrained on it, IQL and CQL used the same dataset relabeled with it, and BC was trained on the economical-PID episodes alone, yet no retrained controller beats the economical PID.
-The online learners reach a higher corrected return than the PID by not finishing the move: SAC and TD3 miss 20~cm on 48.1\,\% and 48.7\,\% of the moves at 136.0 and 134.8~kJ.
-Offline, IQL reaches the energy of the PID (159.1~kJ) but not its accuracy (0.47\,\% misses, 3.1~cm mean error), and BC on economical-PID data is a near copy of the PID (0.09\,\% misses, 157.6~kJ, 4.4~cm).
-The corrected reward does not close the gap, so the ranking mismatch is not the main cause of the result in Section~\ref{sec:results}: a reward that ranks the PID points correctly but lets the learner pay for energy with error is exploited instead.
+A second experiment tests this cause directly with a corrected reward: a larger energy weight and a stall term that charges a tip error above 5~cm only while the boom is stopped, so that stopping short is penalized and a slow approach is not.
+Under the corrected reward the economical PD has the highest return of the three PD points ($-4.699$ against $-4.732$ for the balanced PD), although the margin is thin.
+SAC and TD3 were retrained on it, IQL and CQL used the same dataset relabeled with it, and BC was trained on the economical-PD episodes alone, yet no retrained controller beats the economical PD.
+The online learners reach a higher corrected return than the PD by not finishing the move: SAC and TD3 miss 20~cm on 48.1\,\% and 48.7\,\% of the moves at 136.0 and 134.8~kJ.
+Offline, IQL reaches the energy of the PD (159.1~kJ) but not its accuracy (0.47\,\% misses, 3.1~cm mean error), and BC on economical-PD data is a near copy of the PD (0.09\,\% misses, 157.6~kJ, 4.4~cm).
+The corrected reward does not close the gap, so the ranking mismatch is not the main cause of the result in Section~\ref{sec:results}: a reward that ranks the PD points correctly but lets the learner pay for energy with error is exploited instead.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig5_reward_mismatch}
 \caption{Energy above the floor against the return of the training reward.
-Filled squares: PID points, return without noise on the training distribution.
+Filled squares: PD points, return without noise on the training distribution.
 Hollow markers: online learners, return logged during training (rough position
 only). The energy axis is from the unseen evaluation moves. The reward gives
-the balanced PID the higher return although it uses more energy.}
+the balanced PD the higher return although it uses more energy.}
 \label{fig:reward_mismatch}
 \end{figure}
 
@@ -89,7 +89,7 @@ The result is negative for this testbed and this setup, and the diagnostics poin
 First, the reward must rank controllers as the benchmark does and must not let the learner pay for energy by missing the target, for example through a hard accuracy constraint.
 Second, the command must be kept smooth, through a penalty on the command rate, a filter on the action or a policy with a smoothness constraint~\cite{mysore2021caps}; we did not test any of these.
 Third, offline learning needs data that contains something better than the baseline, or a method that reliably improves on its data~\cite{levine2020offline}.
-Fourth, the baseline must be weak or expensive: the PID points needed only a grid search on 20 tuning scenarios, while every learner needed at least 100k environment steps or transitions and still lost, so learning is more likely to pay in coordinated multi-joint motion or in contact with soil~\cite{egli2022general,kurinov2020automated}.
+Fourth, the baseline must be weak or expensive: the PD points needed only a grid search on 20 tuning scenarios, while every learner needed at least 100k environment steps or transitions and still lost, so learning is more likely to pay in coordinated multi-joint motion or in contact with soil~\cite{egli2022general,kurinov2020automated}.
 
-Two limits bound these statements: the testbed is a single-joint boom model with estimated geometry and no real-machine data, and the learners ran close to their library defaults, with three seeds and one energy weight, while the PID points were tuned on the testbed.
+Two limits bound these statements: the testbed is a single-joint boom model with estimated geometry and no real-machine data, and the learners ran close to their library defaults, with three seeds and one energy weight, while the PD points were tuned on the testbed.
 A tuned learner may do better than the ones we report; the benchmark shows that learning lost under these conditions, not that it must lose.

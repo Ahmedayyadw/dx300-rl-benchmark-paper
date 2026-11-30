@@ -16,11 +16,11 @@ A move fails when the final tip error is over 20~cm, measured at the boom tip (b
 We also report the share of moves over 10~cm, the mean and the 95th-percentile error.
 The 20~cm bound is an assumption for coarse positioning, not a value from the machine maker.
 
-The energy metric is the mechanical work of the boom cylinder per move, $E_{\mathrm{mech}} = \sum |\tau_{\mathrm{cyl}}\,\omega|\,h$.
+The energy metric is the mechanical work of the boom cylinder per move, $E_{\mathrm{mech}} = \sum |\tau_{\mathrm{cyl}}\,\omega|\,h$, where $h$ is the time step. Because of the absolute value it counts the work the cylinder delivers when the boom is raised and also the work it absorbs when gravity lowers the boom, which the valve turns into heat.
 The energy floor is taken as a reference: the minimum work of a move that goes in one direction only and starts and ends at rest from start to target.
-It equals the change of potential energy plus the friction work when the boom is raised, and minus it when the boom is lowered.
+It is $E_{\mathrm{floor}} = |\Delta E_{\mathrm{p}}| \pm W_{\mathrm{f}}$, where $|\Delta E_{\mathrm{p}}|$ is the absolute change of potential energy of the boom and tip mass and $W_{\mathrm{f}}$ the friction work; the plus sign holds when the boom is raised and the minus sign when it is lowered, because friction then helps to brake the boom.
 The gap to the floor, in percent, makes moves of different size comparable.
-We also compute the energy at the pump side, but it depends on estimated pump and valve efficiencies, so we use it only to check that the ranking of the controllers does not change.
+We also compute the pump energy $E_{\mathrm{pump}} = \sum \big(\max(\tau_{\mathrm{cyl}}\,\omega, 0) + \Delta p_{\mathrm{v}}\,Q\big)\,h / \eta_{\mathrm{p}}$, with flow $Q$, an assumed valve pressure drop $\Delta p_{\mathrm{v}} = 20$~bar and pump efficiency $\eta_{\mathrm{p}} = 0.85$. It counts only the work the pump delivers, so it can be smaller than $E_{\mathrm{mech}}$: on a lowering move gravity, not the pump, does the work. Since it depends on assumed values, we use it only to check that the ranking of the controllers does not change.
 
 The controller must hold the requirements under conditions that it was not tuned on:
 four payload variants (full bucket; half to full, empty to full and full to empty, with a step at 5~s), sensor noise up to 1~deg, 5\,\% torque noise, inertia from 0.38 to 1.5 times nominal and cylinder friction from 0.5 to 2 times nominal.

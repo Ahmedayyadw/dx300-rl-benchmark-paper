@@ -18,7 +18,7 @@ SAC~\cite{haarnoja2018sac} and TD3~\cite{fujimoto2018td3} are off-policy actor-c
 PPO~\cite{schulman2017ppo} is on-policy and is a common default.
 BC~\cite{pomerleau1991bc}, CQL~\cite{kumar2020cql} and IQL~\cite{kostrikov2022iql} learn from a fixed dataset, which matters for a machine where online trial and error is expensive and risky~\cite{levine2020offline}.
 
-Every learner is a residual on the balanced PID, $u = \mathrm{clip}(u_{\mathrm{PID}} + a, -1, 1)$,
+Every learner is a residual on the balanced PD, $u = \mathrm{clip}(u_{\mathrm{PD}} + a, -1, 1)$,
 so that it starts from a working controller and only has to learn a correction~\cite{johannink2019residual}.
 The policy observes $[\theta, \omega, e, \int e\,dt]$ and is trained with the reward
 \begin{equation}
@@ -31,6 +31,6 @@ Training randomizes the tip mass, payload steps, torque limit and inertia.
 \subsection{Budgets}
 Online learners get 100k environment steps (PPO 100,352; a 1M-step PPO run is reported for reference).
 SAC and TD3 use Stable-Baselines3~\cite{raffin2021sb3} with defaults, except for Gaussian action noise ($\sigma = 0.1$) for TD3 and observation and reward normalization for PPO.
-The offline learners use d3rlpy~\cite{seno2022d3rlpy} defaults and 100{,}000 gradient steps on a dataset of the balanced and economical PID with command noise ($\sigma = 0.1$) at 100k, 300k and 1M transitions.
+The offline learners use d3rlpy~\cite{seno2022d3rlpy} defaults and 100{,}000 gradient steps on a dataset of the balanced and economical PD with command noise ($\sigma = 0.1$) at 100k, 300k and 1M transitions.
 All learners use three random seeds.
-The PID points need no training beyond the grid search.
+The PD points need no training beyond the grid search.

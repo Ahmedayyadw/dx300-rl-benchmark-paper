@@ -14,13 +14,13 @@ It is integrated with 10 substeps per control step of 0.05~s.
 
 \emph{Scenarios.} A scenario is a start angle and a target angle.
 The 20 tuning scenarios were used for every design choice.
-The 100 unseen scenarios were run only after the PID points were fixed.
+The 100 unseen scenarios were run only after the PD points were fixed.
 Each scenario is run in 72 test rows: 18 conditions (no stress; sensor noise of 0.2, 0.5 and 1.0~deg; 5\,\% torque noise; inertia $\times 0.38$ and $\times 1.5$; friction $\times 0.5$ and $\times 2$; and nine combinations of noise, inertia and friction) times the four payload variants.
 Each controller and seed therefore runs 7200 moves.
 
 \emph{Metrics.} For each move we record the final tip error, $E_{\mathrm{mech}}$, the energy floor and the command signal.
 Over the 72 rows the mean floor is 132.5~kJ.
 
-\emph{Decision rule.} A controller beats the economical PID if it has no more moves over 20~cm, a lower mean $E_{\mathrm{mech}}$ with $p < 0.05$, and no significantly larger tip error.
+\emph{Decision rule.} A controller beats the economical PD if it has no more moves over 20~cm, a lower mean $E_{\mathrm{mech}}$ with $p < 0.05$, and no significantly larger tip error.
 The tests are Wilcoxon signed-rank tests~\cite{wilcoxon1945}, paired per move over the 7200 moves; for a learner the value per move is the mean of its three seeds.
-The evaluation code was checked against the training environment (largest difference $3.6\times10^{-6}$) and reproduces the earlier PID and SAC results exactly.
+The evaluation code was checked against the training environment (largest difference $3.6\times10^{-6}$) and reproduces the earlier PD and SAC results exactly.

@@ -10,8 +10,8 @@
 The study suggests a procedure for deciding whether learned control is worth it for a machine function; each step names what we did here.
 \begin{enumerate}
 \item \emph{Define ``worth it'' before training.} Fix the accuracy bound, the energy metric and the paired test (Section~\ref{sec:req}).
-\item \emph{Compute a physical floor.} The floor shows how much can still be gained; here the economical PID is 20.0\,\% above it, so any learner had at most that much to win.
-\item \emph{Tune the classical baseline first, for the same objective.} A grid search on 20 scenarios gave a PID that no learner beat.
+\item \emph{Compute a physical floor.} The floor shows how much can still be gained; here the economical PD is 20.0\,\% above it, so any learner had at most that much to win.
+\item \emph{Tune the classical baseline first, for the same objective.} A grid search on 20 scenarios gave a PD controller that no learner beat.
 \item \emph{Separate tuning and test scenarios} and run the test set once.
 \item \emph{Check the reward against the benchmark.} Score the baselines with the training reward; if it ranks them differently from the benchmark, the learner is aimed at the wrong target (Section~\ref{sec:reward}).
 \item \emph{Diagnose, do not only rank.} Command activity and an energy split showed why each family lost.
