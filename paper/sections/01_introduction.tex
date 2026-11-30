@@ -1,5 +1,22 @@
-% TODO(introduction): no text yet.
-% Fed by dx300-sim (paths relative to its root; [synced] = copied to results/):
-%   README.md                  study overview, latest result, limitations
-%   docs/acceptable_error.md   use case (coarse boom positioning) and tip tolerance
-%   docs/12_sac_real_plant.md  design of the learned controller on the real plant
+% !TEX root = ../main.tex
+In a hydraulic excavator, energy flows from the diesel engine through the hydraulic pump, control valves and cylinders to the boom.
+A large part of the energy is lost in the hydraulic system.
+At the control valves, oil is forced through a small opening, which causes its pressure to drop, and the lost energy turns into heat.
+When the boom is lowered, its potential energy turns into heat in the valve instead of being recovered~\cite{vukovic2017fuel,casoli2016hhe}.
+Reinforcement learning (RL) has been used to control excavator arms, both in simulation and on a real machine~\cite{kurinov2020automated,egli2022general}.
+
+However, few studies compare RL with a PID controller that is tuned for the same objective.
+Previous studies have found that simple controllers, such as linear policies, can be competitive with complex deep RL~\cite{mania2018ars,recht2019tour}.
+RL results strongly depend on random seeds, implementation details and evaluation methods~\cite{henderson2018matters}.
+As a result, when RL is compared with an untuned PID baseline, its benefits may appear bigger than they really are.
+
+This paper studies this question for the boom of a diesel 30-t class Doosan DX300 excavator in simulation only.
+We compare a tuned PID, tuned for energy, with six learned controllers, each used as a residual on the PID.
+The answer is negative, and this paper explains why and gives a procedure that others can use.
+
+The contributions of this paper are:
+\begin{enumerate}
+\item A benchmark protocol for learned boom control, with 7200 unseen moves, an energy floor as a reference and a statistical rule for deciding when a controller beats the baseline.
+\item A comparison of six learned controllers (SAC, TD3, PPO, BC, CQL, IQL) against two PID points, economical and balanced; no learner beats the economical PID on both energy and accuracy.
+\item A diagnosis of the loss (oscillation for the online learners and imitation of the PID data for the offline learners), a test of a corrected reward and a list of conditions under which learning could pay off.
+\end{enumerate}

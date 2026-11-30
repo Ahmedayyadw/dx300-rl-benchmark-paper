@@ -16,9 +16,11 @@
 \title{Is Reinforcement Learning Worth It? A Benchmark-Driven Design Study of
 Learned Control for an Excavator Boom}
 
-% TODO: confirm author list, affiliation wording and contact line.
 \author{\IEEEauthorblockN{Ahmed Ayyad}
-\IEEEauthorblockA{Istanbul Okan University}}
+\IEEEauthorblockA{Automotive Mechatronics and Intelligent Vehicles (M.Sc.)\\
+Istanbul Okan University\\
+Istanbul, Turkey\\
+ahmeayyad@stu.okan.edu.tr}}
 
 \maketitle
 
@@ -26,7 +28,9 @@ Learned Control for an Excavator Boom}
 \input{sections/00_abstract}
 \end{abstract}
 
-% TODO: add \begin{IEEEkeywords} ... \end{IEEEkeywords}
+\begin{IEEEkeywords}
+Hydraulic excavator, reinforcement learning, PID control, energy efficiency, benchmark, offline reinforcement learning
+\end{IEEEkeywords}
 
 \section{Introduction}
 \input{sections/01_introduction}
@@ -52,9 +56,11 @@ Learned Control for an Excavator Boom}
 \section{Conclusion}
 \input{sections/08_conclusion}
 
-% TODO: uncomment the two lines below at the first \cite. With no citation in
-% the document BibTeX writes an empty reference list and the build fails.
-% \bibliographystyle{IEEEtran}
-% \bibliography{refs}
+\section*{Acknowledgment}
+The author thanks Dr.\ G\"{o}k\c{c}e for supervision. Code and results are available at github.com/Ahmedayyadw/dx300-sim and github.com/Ahmedayyadw/dx300-rl-benchmark-paper.
+An AI assistant (Claude, Anthropic) was used in preparing this paper. It produced a first draft from the author's result files, which the author used as a reference while rewriting the Abstract and Sections I--V in his own words, with the assistant checking facts, grammar and LaTeX. The text of Sections VI--VIII was drafted by the assistant and edited by the author. All experiments, results, figures and code are the author's; the author verified every number and reference and takes full responsibility for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
 
 \end{document}

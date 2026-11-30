@@ -1,3 +1,4 @@
+% !TEX root = ../main.tex
 % TODO(method selection: on/off-policy, online/offline): no text yet.
 % Fed by dx300-sim (paths relative to its root; [synced] = copied to results/):
 %   docs/12_sac_real_plant.md  Lab 12 design: learned controller on the real plant
@@ -5,3 +6,31 @@
 %   rl/12_sac_train.py         Lab 12b: SAC gain scheduler on the balanced point
 %   rl/13_*                    Lab 13 scripts (PPO, TD3, BC, CQL, IQL); not in
 %                              dx300-sim yet, list them here once they exist
+\subsection{Classical baseline}
+The baseline is a PD controller with gravity feed-forward and an online estimate of the tip mass, so that it adapts to a payload change.
+Its gains were chosen by a grid search of 480 gain sets on the 20 tuning scenarios.
+Three points on the Pareto front of energy against time to reach the target were kept: fast ($K_p= 5$, $K_d = 2$), balanced ($K_p = 1.5$, $K_d = 1$) and economical ($K_p = 0.8$, $K_d = 0.8$).
+Points that save energy only by stopping short of the target were excluded.
+
+\subsection{Learners}
+We chose methods that cover the main families used for continuous control.
+SAC~\cite{haarnoja2018sac} and TD3~\cite{fujimoto2018td3} are off-policy actor-critic methods that reuse data and are sample efficient.
+PPO~\cite{schulman2017ppo} is on-policy and is a common default.
+BC~\cite{pomerleau1991bc}, CQL~\cite{kumar2020cql} and IQL~\cite{kostrikov2022iql} learn from a fixed dataset, which matters for a machine where online trial and error is expensive and risky~\cite{levine2020offline}.
+
+Every learner is a residual on the balanced PID, $u = \mathrm{clip}(u_{\mathrm{PID}} + a, -1, 1)$,
+so that it starts from a working controller and only has to learn a correction~\cite{johannink2019residual}.
+The policy observes $[\theta, \omega, e, \int e\,dt]$ and is trained with the reward
+\begin{equation}
+r = -\left(e^2 + 0.01\,\omega^2 + w\,P/P_{\mathrm{ref}}\right),
+\label{eq:reward}
+\end{equation}
+where $P$ is the delivered mechanical power, $P_{\mathrm{ref}} = 271.7$~kW is the corner power of the pump, and $w = 0.03$.
+Training randomizes the tip mass, payload steps, torque limit and inertia.
+
+\subsection{Budgets}
+Online learners get 100k environment steps (PPO 100,352; a 1M-step PPO run is reported for reference).
+SAC and TD3 use Stable-Baselines3~\cite{raffin2021sb3} with defaults, except for Gaussian action noise ($\sigma = 0.1$) for TD3 and observation and reward normalization for PPO.
+The offline learners use d3rlpy~\cite{seno2022d3rlpy} defaults and 100{,}000 gradient steps on a dataset of the balanced and economical PID with command noise ($\sigma = 0.1$) at 100k, 300k and 1M transitions.
+All learners use three random seeds.
+The PID points need no training beyond the grid search.

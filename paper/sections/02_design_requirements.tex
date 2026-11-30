@@ -1,3 +1,4 @@
+% !TEX root = ../main.tex
 % TODO(design requirements): no text yet.
 % Fed by dx300-sim (paths relative to its root; [synced] = copied to results/):
 %   docs/acceptable_error.md              use case and tip tolerance
@@ -7,3 +8,23 @@
 %   rl/11_real_plant_tuning.md  [synced]  Lab 11: energy floor, time-limited tuning,
 %                                         dump failure
 %   rl/11_points.json                     Lab 11 PID operating points
+\label{sec:req}%
+The task is coarse positioning of the boom: from a start angle to a target angle in one move of 10~s, with the bucket empty, full or changing during the move.
+We fix four requirements (accuracy, energy, robustness, and what ``worth it'' means) before any controller is designed.
+
+A move fails when the final tip error is over 20~cm, measured at the boom tip (boom length 6.245~m).
+We also report the share of moves over 10~cm, the mean and the 95th-percentile error.
+The 20~cm bound is an assumption for coarse positioning, not a value from the machine maker.
+
+The energy metric is the mechanical work of the boom cylinder per move, $E_{\mathrm{mech}} = \sum |\tau_{\mathrm{cyl}}\,\omega|\,h$.
+The energy floor is taken as a reference: the minimum work of a move that goes in one direction only and starts and ends at rest from start to target.
+It equals the change of potential energy plus the friction work when the boom is raised, and minus it when the boom is lowered.
+The gap to the floor, in percent, makes moves of different size comparable.
+We also compute the energy at the pump side, but it depends on estimated pump and valve efficiencies so we use it only to check that the ranking of the controllers does not change.
+
+The controller must hold the requirements under conditions that it was not tuned on:
+four payload variants (full bucket; half to full, empty to full and full to empty, with a step at 5~s), sensor noise up to 1~deg, 5\,\% torque noise, inertia from 0.38 to 1.5 times nominal and cylinder friction from 0.5 to 2 times nominal.
+
+A learned controller is worth adopting only if it is at least as accurate as the best classical controller and uses significantly less energy; matching the baseline is not enough.
+All plant values are either official data (pump flow 494~L/min, relief 330~bar, cylinder bore and rod, boom mass and length, bucket mass 1120~kg) or estimates from a Simscape model of the boom (pin positions, moment arm, inertia, friction, full tip mass 3406~kg).
+No value is measured on a real machine, so every result in this paper is a simulation result.
